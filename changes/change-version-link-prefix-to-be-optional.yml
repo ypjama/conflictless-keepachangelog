@@ -1,6 +1,0 @@
----
-changed:
-  - >-
-    Version links no longer use the 'v' prefix by default.
-    If your tags start with 'v', pass the new `-p` / `--use-v-prefix-in-version-links`
-    flag to `generate` and `preview` to keep the old links.

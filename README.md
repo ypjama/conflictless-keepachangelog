@@ -70,6 +70,30 @@ Each project should have a directory for storing unreleased changes, e.g. a dire
 
 When it's time to do a release a maintainer of the project (or pipeline automation) can generate a new version entry to the `CHANGELOG.md` file by running `conflictless generate`.
 
+## Version links
+
+`conflictless generate` and `conflictless preview` add a link to the release page for each version when the repository is hosted on GitHub or GitLab, e.g.
+
+```md
+[1.2.3]: https://github.com/owner/repo/releases/tag/1.2.3
+```
+
+By default the link uses the version number as the tag name, without a prefix. If your tags start with `v` (e.g. `v1.2.3`), pass `-p` / `--use-v-prefix-in-version-links`:
+
+```sh
+conflictless generate --use-v-prefix-in-version-links
+```
+
+To leave the links out altogether, pass `-s` / `--skip-version-links`.
+
+> **Note:** Before this change the `v` prefix was always added. If your tags start with `v`, add `-p` to your release command or pipeline, or the generated links will point to tags that don't exist.
+
+This repository's own tags start with `v`, so its releases are generated with:
+
+```sh
+conflictless generate --use-v-prefix-in-version-links --bump <major|minor|patch>
+```
+
 ## JSON Schema for change-files
 
 The schema for change-files is pretty simple. You can check the [JSON Schema file here](pkg/schema/jsonschema.json).

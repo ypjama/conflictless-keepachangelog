@@ -1,3 +1,6 @@
 ---
 changed:
-  - "Change version link prefix to be optional and off by default"
+  - >-
+    Version links no longer use the 'v' prefix by default.
+    If your tags start with 'v', pass the new `-p` / `--use-v-prefix-in-version-links`
+    flag to `generate` and `preview` to keep the old links.

@@ -93,25 +93,34 @@ func Basename(branch string) string {
 }
 
 // HTTPSURLFromGitRemoteOrigin converts a git remote origin URL to an HTTPS URL.
+//
+// Supported forms are HTTP(S) URLs, ssh:// URLs and scp-like SSH remotes
+// (e.g. git@gitlab.com:group/subgroup/project.git). An SSH port is dropped,
+// as it is not the port of the web interface; an HTTP(S) port is kept.
 func HTTPSURLFromGitRemoteOrigin(origin string) string {
-	if origin[:4] == "git@" {
-		origin = origin[4:]
+	origin = strings.TrimSpace(origin)
 
-		re := regexp.MustCompile(`:(\w+)/`)
-		origin = re.ReplaceAllString(origin, "/$1/")
-	}
+	isHTTP := false
 
-	for _, prefix := range []string{"https://", "http://"} {
-		if origin[:len(prefix)] == prefix {
-			origin = origin[len(prefix):]
+	for _, scheme := range []string{"https://", "http://"} {
+		if rest, found := strings.CutPrefix(origin, scheme); found {
+			origin = rest
+			isHTTP = true
 		}
 	}
 
-	for _, suffix := range []string{".git", "/"} {
-		if origin[len(origin)-len(suffix):] == suffix {
-			origin = origin[:len(origin)-len(suffix)]
-		}
+	origin = strings.TrimPrefix(origin, "ssh://")
+
+	// Drop the user part, e.g. "git@".
+	origin = regexp.MustCompile(`^[^@/]+@`).ReplaceAllString(origin, "")
+
+	if !isHTTP {
+		// "host:path" (scp-like) and "host:port/path" (ssh://) both become "host/path".
+		origin = regexp.MustCompile(`^([^:/]+):(?:\d+/)?`).ReplaceAllString(origin, "$1/")
 	}
+
+	origin = strings.TrimSuffix(origin, "/")
+	origin = strings.TrimSuffix(origin, ".git")
 
 	return "https://" + origin
 }

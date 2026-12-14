@@ -58,6 +58,16 @@ func TestHTTPSURLFromGitRemoteOrigin(t *testing.T) {
 		{"https", "https://github.com/golang/go.git", "https://github.com/golang/go"},
 		{"http", "http://gitlab.localhost/foo/bar.git", "https://gitlab.localhost/foo/bar"},
 		{"ssh", "git@github.com:golang/vscode-go.git", "https://github.com/golang/vscode-go"},
+		{"ssh with dash in group", "git@gitlab.com:foo-bar/baz.git", "https://gitlab.com/foo-bar/baz"},
+		{"ssh with dot in group", "git@gitlab.com:foo.bar/baz.git", "https://gitlab.com/foo.bar/baz"},
+		{"ssh with subgroups", "git@gitlab.com:foo-bar/qux/baz.git", "https://gitlab.com/foo-bar/qux/baz"},
+		{"ssh without user", "gitlab.com:foo-bar/baz.git", "https://gitlab.com/foo-bar/baz"},
+		{"ssh scheme", "ssh://git@gitlab.com/foo-bar/baz.git", "https://gitlab.com/foo-bar/baz"},
+		{"ssh scheme with port", "ssh://git@gitlab.localhost:2222/foo-bar/baz.git", "https://gitlab.localhost/foo-bar/baz"},
+		{"https with port", "https://gitlab.localhost:8443/foo/bar.git", "https://gitlab.localhost:8443/foo/bar"},
+		{"https with user", "https://oauth2@gitlab.com/foo-bar/baz.git", "https://gitlab.com/foo-bar/baz"},
+		{"trailing slash", "https://github.com/golang/go/", "https://github.com/golang/go"},
+		{"trailing whitespace", "git@gitlab.com:foo-bar/baz.git\n", "https://gitlab.com/foo-bar/baz"},
 	} {
 		t.Run(testCase.description, func(t *testing.T) {
 			t.Parallel()

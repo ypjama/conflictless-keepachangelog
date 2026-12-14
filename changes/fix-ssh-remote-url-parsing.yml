@@ -1,0 +1,6 @@
+---
+fixed:
+  - >-
+    Malformed version links when the git remote is an SSH remote whose group
+    name contains a dash or a dot (e.g. git@gitlab.com:my-group/project.git),
+    or an ssh:// URL
